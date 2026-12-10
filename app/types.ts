@@ -1,0 +1,22 @@
+export type Inspection = {
+  id: number;
+  placeName: string;
+  address: string;
+  district: string;
+  city: string;
+  latitude: number | null;
+  longitude: number | null;
+  inspectedAt: string;
+  inspectionType: string;
+  status: "Liberada" | "Autuada" | "";
+  team: string;
+  referenceNumber: string;
+  notes: string;
+  duplicateReason: string;
+  createdBy: string;
+  sourceKey: string | null;
+  createdAt: string;
+  accessoryCode?: string;
+  sourceEventId?: string;
+  distance?: number;
+};

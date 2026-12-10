@@ -1,0 +1,17 @@
+const fs=require('fs'),ts=require('typescript'),vm=require('vm'),assert=require('node:assert/strict');const e={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/location-matching.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:e,Map,Number,Math});
+const base={id:1,placeName:'Loja do Zé',address:'Rua São José, 10',district:'Centro',city:'Itaobim',latitude:-16.5,longitude:-41.5,notes:'[Localização conferida]'};
+const missing={...base,id:2,address:'R. Sao Jose, 10',latitude:null,longitude:null,notes:''};assert.equal(e.reusableLocations([base,missing]).length,1);
+assert.equal(e.reusableLocations([base,{...missing,city:'Araçuaí'}]).length,0);
+assert.equal(e.reusableLocations([base,{...missing,district:'Outro bairro'}]).length,0);
+assert.equal(e.reusableLocations([base,{...missing,latitude:-16.6,longitude:-41.6}]).length,0);
+assert.equal(e.reusableLocations([base,{...base,id:3,latitude:-16.8},missing]).length,0);
+assert.equal(e.buildingLocationKey({...base,address:'Rua São José, S/N'}),null);
+const found={lat:'-16.5',lon:'-41.5',display_name:'Loja do Zé, Itaobim',name:'Loja do Zé',addresstype:'building',address:{city:'Itaobim',road:'Rua São José',house_number:'10'}};
+assert.equal(e.chooseLocation(base,[found],false).precision,'endereço com número');
+assert.equal(e.chooseLocation(base,[{...found,address:{...found.address,city:'Araçuaí'}}],false),null);
+assert.equal(e.chooseLocation(base,[{...found,addresstype:'city'}],false),null);
+assert.equal(e.chooseLocation(base,[found,{...found,lat:'-16.6'}],false),null);
+assert.equal(e.chooseLocation(base,[found],true).precision,'endereço com número');
+assert.equal(e.chooseLocation(base,[{...found,name:'Posto de gasolina'}],true),null);
+const road={...found,address:{city:'Itaobim',road:'Rua São José'}};assert.ok(e.chooseLocation(base,[road,{...road,lat:'-16.51'}],false).precision.includes('rua'));assert.equal(e.chooseLocation(base,[{...found,address:{...found.address,suburb:'Outro bairro'}}],false),null);
+console.log('14 verificações de reaproveitamento, conflitos, município, precisão e ambiguidades: OK');

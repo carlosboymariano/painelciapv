@@ -1,0 +1,41 @@
+{
+  "records": [
+    {
+      "year": 2026,
+      "month": "Janeiro",
+      "unit": "Unidade demonstrativa",
+      "values": {
+        "0": 10,
+        "10": 10,
+        "15": 10
+      }
+    }
+  ],
+  "targets": [
+    {
+      "year": 2026,
+      "unit": "Unidade demonstrativa",
+      "values": {
+        "1": 12,
+        "4": 12,
+        "5": 12,
+        "2": 12,
+        "10": 12,
+        "70": 12
+      }
+    }
+  ],
+  "years": [
+    2026
+  ],
+  "metrics": [
+    "Brigada",
+    "CLCB",
+    "Renovação",
+    "Evento",
+    "Nível III",
+    "P01001"
+  ],
+  "source": "Dados demonstrativos",
+  "exportedAt": "2026-12-10"
+}
